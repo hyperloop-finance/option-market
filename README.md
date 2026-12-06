@@ -1,4 +1,4 @@
-# Hyperloop Option Market
+# Hyperloop Option Market — Uniswap LP–Backed Term Options
 
 **Onchain, fixed-maturity put protection funded by existing Uniswap LP capital.**
 
