@@ -18,7 +18,11 @@ Protection depends on adequate collateral, enforceable option coverage and succe
 
 ## Status
 
-Early-stage design. This repository currently contains the project overview; pool contracts and integrations are not yet implemented here.
+Early-stage design. This repository contains the project overview and research whitepaper; pool contracts and integrations are not yet implemented here.
+
+## Research
+
+- [Term Liquidity Options — Research v1 (PDF)](whitepaper/Hyperloop%20-%20Term%20Liquidity%20Options%20-%20Research%20v1.pdf)
 
 ## Links
 
