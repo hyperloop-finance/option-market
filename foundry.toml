@@ -1,0 +1,13 @@
+[profile.default]
+solc_version = "0.8.28"
+evm_version = "cancun"
+via_ir = true
+optimizer = true
+optimizer_runs = 400
+bytecode_hash = "none"
+[profile.default.fuzz]
+runs = 512
+
+[profile.upstream]
+test = "integration"
+fs_permissions = [{access = "read", path = "cache/upstream"}]
