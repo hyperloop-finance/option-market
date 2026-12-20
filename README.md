@@ -38,5 +38,5 @@ Research and early-stage design. This repository contains the project overview a
 ## Links
 
 - [Hyperloop Finance](https://hyperloop-fi.xyz)
-- [Hyperloop Awakening](https://github.com/hyperloop-finance/awakening-core)
+- [Hyperloop Awakening smart contracts](https://github.com/hyperloop-finance/awakening-contracts)
 - [Uniswap v3 documentation](https://docs.uniswap.org/contracts/v3/overview)
