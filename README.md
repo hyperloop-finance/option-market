@@ -15,15 +15,17 @@ forge test -vv
 python3 integration/uniswap.py
 ```
 
-## Local release · 2026-12-20
+## Local release · 2026-12-21
 
-This release implements the Uniswap v3 design in the paper. It includes writer-authorized listings, atomic liquidity withdrawal and premium transfer, segregated accounting, fixed-maturity settlement and separate buyer and writer claims. Each offer fills once in full. The market accepts single-sided quote principal. Moving capital out of a position ends its participation in the pool until the owner independently redeposits it.
+This release implements the Uniswap v3 design in the paper. It includes writer-authorized listings, atomic liquidity withdrawal and premium transfer, a dedicated vault per fill, fixed-maturity settlement and separate buyer and writer claims. Each offer fills once in full. The market accepts single-sided quote principal. Moving capital out of a position ends its participation in the pool until the owner independently redeposits it.
+
+The market deploys a shared settlement contract and creates an immutable vault for each fill. All strikes at a given maturity share the recorded price. Public listings remain available in the app. The [contract API](contracts/src/interfaces/ITermMarket.sol) also accepts a private signed quote from a writer. The [loan coverage lens](contracts/src/periphery/LoanCoverageLens.sol) checks matching terms but does not assign a put to a loan.
 
 | Local directory | Repository | Verified revision |
 | --- | --- | --- |
-| [`contracts/`](contracts/) | Public · this repository | [Original release `93b4def`](https://github.com/hyperloop-finance/option-market/commit/93b4def6bd3c43a40c618c910fe49652c80ca630) |
+| [`contracts/`](contracts/) | Public · this repository | [Same revision as this checkout](contracts/README.md) |
 | `backend/` | Private | [`a3c0b4e5240733c55b6b3358946a6e8e736e91de`](https://github.com/hyperloop-finance/option-market-backend/commit/a3c0b4e5240733c55b6b3358946a6e8e736e91de) |
-| `frontend/` | Private | [`8142c311a2a1d3ca351d182e50058d37b8fd299f`](https://github.com/hyperloop-finance/option-market-frontend/commit/8142c311a2a1d3ca351d182e50058d37b8fd299f) |
+| `frontend/` | Private | [`fc07e73745a1a28731385802392705cf02bcd450`](https://github.com/hyperloop-finance/option-market-frontend/commit/fc07e73745a1a28731385802392705cf02bcd450) |
 
 The frontend and backend are independent private checkouts. This repository includes the contracts and research. Access to both private repositories is required for the full app. From a fresh clone of this repository with Foundry 1.7.1, Java 21, Node 22+, pnpm 9.14.4, npm, curl and Python 3 installed, run the following commands.
 
@@ -31,7 +33,7 @@ The frontend and backend are independent private checkouts. This repository incl
 git clone https://github.com/hyperloop-finance/option-market-backend.git backend
 git -C backend checkout --detach a3c0b4e5240733c55b6b3358946a6e8e736e91de
 git clone https://github.com/hyperloop-finance/option-market-frontend.git frontend
-git -C frontend checkout --detach 8142c311a2a1d3ca351d182e50058d37b8fd299f
+git -C frontend checkout --detach fc07e73745a1a28731385802392705cf02bcd450
 ./backend/ops/local.sh
 ```
 

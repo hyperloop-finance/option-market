@@ -14,5 +14,7 @@ jobs:
         with:
           version: v1.7.1
       - run: forge fmt --check
+      - run: forge fmt --check integration/UniswapIntegration.t.sol
       - run: forge test -vv
+      - run: bash script/abi.sh --check
       - run: python3 integration/uniswap.py

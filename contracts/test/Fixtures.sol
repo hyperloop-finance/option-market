@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: UNLICENSED
 pragma solidity 0.8.28;
 
-import {IPositionManager} from "../src/Interfaces.sol";
+import {IPositionManager} from "../src/interfaces/IUniswapV3.sol";
 
 /// @dev Local-only test assets. No faucet authority, no economic value.
 contract TestCoin {
@@ -15,6 +15,10 @@ contract TestCoin {
 
     function mint(address to, uint256 n) public {
         balanceOf[to] += n;
+    }
+
+    function burn(address from, uint256 n) external {
+        balanceOf[from] -= n;
     }
 
     function approve(address to, uint256 n) external returns (bool) {
@@ -144,6 +148,11 @@ contract TestPositions {
 }
 
 contract TestFixing {
+    bool public unavailable;
+
+    function pause(bool value) external {
+        unavailable = value;
+    }
     uint128 public price = 50000e6;
 
     function set(uint128 value) external {
@@ -151,6 +160,7 @@ contract TestFixing {
     }
 
     function priceAt(uint64, uint80) external view returns (uint128) {
+        require(!unavailable);
         return price;
     }
 }

@@ -1,13 +1,6 @@
 // SPDX-License-Identifier: UNLICENSED
 pragma solidity 0.8.28;
 
-interface IToken {
-    function balanceOf(address) external view returns (uint256);
-    function decimals() external view returns (uint8);
-    function transfer(address, uint256) external returns (bool);
-    function transferFrom(address, address, uint256) external returns (bool);
-}
-
 interface IPositionManager {
     struct DecreaseLiquidityParams {
         uint256 tokenId;
@@ -41,14 +34,4 @@ interface IFactory {
 
 interface IPool {
     function slot0() external view returns (uint160, int24, uint16, uint16, uint16, uint8, bool);
-}
-
-/// @dev Fixed per-market oracle. Price in quote atoms per whole underlying.
-interface IFixing {
-    function priceAt(uint64 maturity, uint80 round) external view returns (uint128);
-}
-
-interface IRounds {
-    function decimals() external view returns (uint8);
-    function getRoundData(uint80) external view returns (uint80, int256, uint256, uint256, uint80);
 }

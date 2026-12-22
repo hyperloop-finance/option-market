@@ -11,3 +11,8 @@ runs = 512
 [profile.upstream]
 test = "integration"
 fs_permissions = [{access = "read", path = "cache/upstream"}]
+
+[profile.default.invariant]
+runs = 64
+depth = 40
+fail_on_revert = true

@@ -1,0 +1,73 @@
+[
+  {
+    "type": "function",
+    "name": "matches",
+    "inputs": [
+      {
+        "name": "market",
+        "type": "address",
+        "internalType": "contract ITermMarket"
+      },
+      {
+        "name": "id",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "loan",
+        "type": "tuple",
+        "internalType": "struct LoanCoverageLens.Loan",
+        "components": [
+          {
+            "name": "escrow",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "underlying",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "quote",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "settlementRule",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "maturity",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "quantity",
+            "type": "uint128",
+            "internalType": "uint128"
+          },
+          {
+            "name": "debtDue",
+            "type": "uint128",
+            "internalType": "uint128"
+          },
+          {
+            "name": "lossBound",
+            "type": "uint128",
+            "internalType": "uint128"
+          }
+        ]
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bool",
+        "internalType": "bool"
+      }
+    ],
+    "stateMutability": "view"
+  }
+]

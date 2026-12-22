@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: UNLICENSED
 pragma solidity 0.8.28;
 import {TermMarket} from "../src/TermMarket.sol";
-import {IPositionManager, IFixing, IToken} from "../src/Interfaces.sol";
+import {IPositionManager} from "../src/interfaces/IUniswapV3.sol";
+import {IToken} from "../src/interfaces/IToken.sol";
+import {IFixing} from "../src/interfaces/IFixing.sol";
 import {TestCoin, TestFixing} from "../test/Fixtures.sol";
 
 interface V3Manager is IPositionManager {
@@ -24,6 +26,7 @@ interface V3Manager is IPositionManager {
 }
 
 interface TestRunner {
+    function warp(uint256 time) external;
     function readFileBinary(string calldata) external view returns (bytes memory);
     function etch(address, bytes calldata) external;
     function prank(address) external;
@@ -98,11 +101,21 @@ contract UniswapIntegration {
         quote.mint(buyer, 3000e6);
         vm.prank(buyer);
         quote.approve(address(market), 3000e6);
+        uint256 writerStart = quote.balanceOf(address(this));
         vm.prank(buyer);
         market.fill(offer);
         (,,,,,,, uint128 rest,,, uint128 xAfter, uint128 yAfter) = manager.positions(id);
         require(manager.ownerOf(id) == address(this) && rest == liq - liq / 20 - reduction);
-        require((first ? xAfter : yAfter) >= prior && quote.balanceOf(address(market)) == 80000e6);
-        require(quote.balanceOf(address(this)) >= 3000e6);
+        require((first ? xAfter : yAfter) >= prior && quote.balanceOf(address(market.vaultOf(offer))) == 80000e6);
+        require(quote.balanceOf(address(this)) == writerStart + 3000e6 && quote.balanceOf(address(market)) == 0);
+        vm.warp(market.order(offer).maturity);
+        market.finalizePrice(offer, 1);
+        market.allocate(offer);
+        market.claim(offer, first);
+        market.claim(offer, !first);
+        require(quote.balanceOf(address(this)) == writerStart + 53000e6 && quote.balanceOf(buyer) == 30000e6);
+        require(market.locked() == 0 && quote.balanceOf(address(market.vaultOf(offer))) == 0);
+        (,,,,,,, uint128 finalRest,,, uint128 final0, uint128 final1) = manager.positions(id);
+        require(finalRest == rest && final0 == xAfter && final1 == yAfter);
     }
 }
