@@ -36,7 +36,7 @@ The market deploys a shared settlement contract and creates an immutable vault f
 | --- | --- | --- |
 | [`contracts/`](contracts/) | Public · this repository | [Same revision as this checkout](contracts/README.md) |
 | `backend/` | Private | [`cf4a449b0b29ad2a48bd80962b0eca1c182fcc5a`](https://github.com/hyperloop-finance/option-market-backend/commit/cf4a449b0b29ad2a48bd80962b0eca1c182fcc5a) |
-| `frontend/` | Private | [`e2560500d3bdc895e2e5b9863b7f68b27c327ba6`](https://github.com/hyperloop-finance/option-market-frontend/commit/e2560500d3bdc895e2e5b9863b7f68b27c327ba6) |
+| `frontend/` | Private | [`6b8ae02b90b660abf9c6a26deaad2a22aae22faf`](https://github.com/hyperloop-finance/option-market-frontend/commit/6b8ae02b90b660abf9c6a26deaad2a22aae22faf) |
 
 The frontend and backend are independent private checkouts. This repository includes the contracts and research. Access to both private repositories is required for the full app. From a fresh clone of this repository with Foundry 1.7.1, Java 21, Node 22+, pnpm 9.14.4, npm, curl and Python 3 installed, run the following commands.
 
@@ -44,7 +44,7 @@ The frontend and backend are independent private checkouts. This repository incl
 git clone https://github.com/hyperloop-finance/option-market-backend.git backend
 git -C backend checkout --detach cf4a449b0b29ad2a48bd80962b0eca1c182fcc5a
 git clone https://github.com/hyperloop-finance/option-market-frontend.git frontend
-git -C frontend checkout --detach e2560500d3bdc895e2e5b9863b7f68b27c327ba6
+git -C frontend checkout --detach 6b8ae02b90b660abf9c6a26deaad2a22aae22faf
 ./backend/ops/local.sh
 ```
 
