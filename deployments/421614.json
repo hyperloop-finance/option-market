@@ -1,0 +1,49 @@
+{
+  "chainId": 421614,
+  "market": "0x392c591b618e3a4b8094bb724b210e0f3e2fcd99",
+  "underlying": "0xc1790b5495549bff3e4cce51970668ba6061666a",
+  "quote": "0xa3d01377cd4f3de0ae5fa51b06aba09bfd2c463c",
+  "manager": "0xff5344758fdd0da106564647027c65c7e3f1cbef",
+  "oracle": "0x3f304f4cbef3fa8cd9e5ebf6a176f736fe80c04f",
+  "runtimeSha256": "dafeaff188981aff025b89af47b611de263b46cefb07f3dacf72e513ce9c495e",
+  "sandbox": false,
+  "faucet": [
+    {
+      "address": "0xa3d01377cd4f3de0ae5fa51b06aba09bfd2c463c",
+      "symbol": "tUSDC",
+      "decimals": 6,
+      "runtimeSha256": "d0311a31f6926ec26c920648cd592e059e4b2fcd199ce4e95805bd16fe32c3e5"
+    },
+    {
+      "address": "0xc1790b5495549bff3e4cce51970668ba6061666a",
+      "symbol": "tBTC",
+      "decimals": 8,
+      "runtimeSha256": "edf1d4b6e4153814d59395af45f4be27bb16c77f1f7bb030598813c1b76c2d74"
+    },
+    {
+      "address": "0x16efe1e261576fa05268c8fff74985df50d8f868",
+      "symbol": "tUSDT",
+      "decimals": 6,
+      "runtimeSha256": "d0311a31f6926ec26c920648cd592e059e4b2fcd199ce4e95805bd16fe32c3e5"
+    }
+  ],
+  "fixing": "50000000000",
+  "settlement": "0x2c15db75635911bbb57a98a56ba7d67a6428a466",
+  "factory": "0xadb740594400c614000acda42e2e66964e22999c",
+  "pool": "0x8c1d484dc8a8fc9409b0dfdc60971873ddfa8bf3",
+  "sourceCommit": "fb14e6209b489693771dc211209d01bb6dbee041",
+  "transactions": {
+    "UniswapV3Factory": "0xa7691cc1f4918c19b066d084b756bab97dfa94b0057307d3d7288ec6b122173e",
+    "NonfungiblePositionManager": "0x7099442e82e7600e6628d479b7a7642cf24f05aae04d6b0bc526f41c83351877",
+    "initialize": "0xf51b693d62fea2c4297224502630f479bb4307f0a05c5d08df29fd4cf7099875",
+    "TestnetFixing": "0xc13294d8ba9b959dbc0053823095dc9f24868c7d47453035fd069c48a7cc2c54",
+    "TermMarket": "0x7ffaad244f683b200b654b084ab5719fe4983f51cf47f6282353fc546b253df3",
+    "claim": "0xab777b598833e8db2b77085cc7ee6c0f2f6e8820678f2b6c0689c01897147bf8",
+    "depositApproval": "0x892952c5fd9102f816727d84c2397df07a78ea495e688c61026d375c7c120f2d",
+    "mint": "0xd332671b12362f4c052c9f446862e41b1ddae8790c82bc01c80274147a47eb57",
+    "writerApproval": "0xdfc9d52521559e5a543ee7a2e144e2b7600d4d45162fc8e7986507df90ecc046",
+    "list": "0xa42d960f3725971b2bb6aa3cf8e43a933a27d4550bc295c4a48317df024e00c4"
+  },
+  "seedOrder": 1,
+  "block": 339861706
+}

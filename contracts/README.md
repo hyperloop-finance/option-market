@@ -2,7 +2,7 @@
 
 An immutable BTC / USDC European put market funded from single-sided Uniswap v3 positions. [Whitepaper](../whitepaper/Hyperloop%20-%20Term%20Liquidity%20Options%20-%20Research%20v1.pdf) · [Public interface](src/interfaces/ITermMarket.sol) · [Versioned ABIs](abi/)
 
-**Research implementation.** No public deployment or independent audit. Local fixtures use freely mintable tokens and a synthetic price. Do not use real assets.
+**Research implementation.** Deployed on two public testnets only. No independent audit. Local and public fixtures use freely mintable tokens and a synthetic price. Do not use real assets.
 
 ## Module boundaries
 
@@ -75,3 +75,11 @@ bash script/abi.sh --check
 ```
 
 The integration runner verifies SHA-256 of v3-core 1.0.1 and v3-periphery 1.4.4 npm release archives. It deploys upstream factory, pool and NFT manager bytecode locally and tests both token orders, a prior uncollected withdrawal, partial LP removal and both claims. No fork endpoint is required. Run `bash script/abi.sh --write` after reviewing interface changes and sync consumer snapshots separately.
+
+## Testnet release
+
+See [Arbitrum Sepolia](../deployments/421614.json) and [Robinhood Testnet](../deployments/46630.json) for addresses, runtime hashes, block heights, transaction hashes and the exact source revision. The same test assets are available through Awakening. Only the test BTC / test USDC pool is used for TLO. Each network uses a dedicated upstream v3 factory, pool and NFT manager. The manager is ERC20-only for this demonstration. Native wrapping and NFT artwork are disabled. TestnetFixing accepts round 1 at or after maturity and always returns 50,000 quote units per BTC. This price is independent of the pool.
+
+To rehearse the initial open offers without filling them publicly, run `python3 integration/testnet_fork.py` from this directory with Foundry installed. Each test forks the current chain into a temporary local Anvil. This fixture requires order 1 to be open and unexpired. It checks each faucet balance delta, buys the put, advances time and verifies both claims and the final liability.
+
+The release tool `script/testnet.py` is for the designated test operator only. A new run creates a **new market**. Start from a clean verified checkout of pushed main, run the upstream integration suite and `forge build`, and supply the encrypted keystore and password file paths through TESTNET_KEYSTORE and TESTNET_PASSWORD_FILE. The only broadcast selectors are `--broadcast 421614` and `--broadcast 46630`. Save the generated `.local/<chainId>.json` record. If interrupted, reconcile any pending hash in the checkout's .local journal before resuming from the same commit. Never commit signing material.

@@ -1,6 +1,6 @@
 # Hyperloop Option Market
 
-**Term Liquidity Options (TLO) · A local BTC / USDC put market funded by Uniswap v3 positions.**
+**Term Liquidity Options (TLO) · A testnet BTC / USDC put market funded by Uniswap v3 positions.**
 
 [Read the research paper (PDF)](whitepaper/Hyperloop%20-%20Term%20Liquidity%20Options%20-%20Research%20v1.pdf) · [Awakening contracts](https://github.com/hyperloop-finance/awakening-contracts) · [Hyperloop Finance](https://www.hyperloop-fi.xyz/)
 
@@ -15,7 +15,18 @@ forge test -vv
 python3 integration/uniswap.py
 ```
 
-## Local release · 2026-12-21
+## Public testnets · 2026-12-21
+
+Contracts were built from [fb14e62](https://github.com/hyperloop-finance/option-market-contract/commit/fb14e6209b489693771dc211209d01bb6dbee041). Markets use separate v3 deployments and the same permissionless test assets as Awakening. Funds have no monetary value. The deterministic expiry price is **50,000 tUSDC per BTC** for every maturity.
+
+| Chain | Market | Release record |
+| --- | --- | --- |
+| Arbitrum Sepolia · 421614 | [0x392c591b618e3a4b8094bb724b210e0f3e2fcd99](https://sepolia.arbiscan.io/address/0x392c591b618e3a4b8094bb724b210e0f3e2fcd99) | [Addresses and transactions](deployments/421614.json) |
+| Robinhood Testnet · 46630 | [0x76280752b9e2ffc2a043bce0dbc97fe813135554](https://explorer.testnet.chain.robinhood.com/address/0x76280752b9e2ffc2a043bce0dbc97fe813135554) | [Addresses and transactions](deployments/46630.json) |
+
+With the pinned private checkouts below, run `./backend/ops/testnets.sh` and open [the testnet app](http://127.0.0.1:3189). Connect an injected wallet with test ETH on the selected network. Faucet mints 1,000 tUSDC, tBTC or tUSDT per request. Use tUSDC to buy a put or deposit 900 into a v3 NFT to write a put. tUSDT is for faucet testing only. Both markets launched with one 0.01 BTC put at an 80,000 strike, a 30 tUSDC premium, a seven-day offer window and a 30-day maturity. Anyone may fill an open offer once.
+
+## Implementation and local demo
 
 This release implements the Uniswap v3 design in the paper. It includes writer-authorized listings, atomic liquidity withdrawal and premium transfer, a dedicated vault per fill, fixed-maturity settlement and separate buyer and writer claims. Each offer fills once in full. The market accepts single-sided quote principal. Moving capital out of a position ends its participation in the pool until the owner independently redeposits it.
 
@@ -24,22 +35,22 @@ The market deploys a shared settlement contract and creates an immutable vault f
 | Local directory | Repository | Verified revision |
 | --- | --- | --- |
 | [`contracts/`](contracts/) | Public · this repository | [Same revision as this checkout](contracts/README.md) |
-| `backend/` | Private | [`a3c0b4e5240733c55b6b3358946a6e8e736e91de`](https://github.com/hyperloop-finance/option-market-backend/commit/a3c0b4e5240733c55b6b3358946a6e8e736e91de) |
-| `frontend/` | Private | [`fc07e73745a1a28731385802392705cf02bcd450`](https://github.com/hyperloop-finance/option-market-frontend/commit/fc07e73745a1a28731385802392705cf02bcd450) |
+| `backend/` | Private | [`cf4a449b0b29ad2a48bd80962b0eca1c182fcc5a`](https://github.com/hyperloop-finance/option-market-backend/commit/cf4a449b0b29ad2a48bd80962b0eca1c182fcc5a) |
+| `frontend/` | Private | [`e2560500d3bdc895e2e5b9863b7f68b27c327ba6`](https://github.com/hyperloop-finance/option-market-frontend/commit/e2560500d3bdc895e2e5b9863b7f68b27c327ba6) |
 
 The frontend and backend are independent private checkouts. This repository includes the contracts and research. Access to both private repositories is required for the full app. From a fresh clone of this repository with Foundry 1.7.1, Java 21, Node 22+, pnpm 9.14.4, npm, curl and Python 3 installed, run the following commands.
 
 ```sh
 git clone https://github.com/hyperloop-finance/option-market-backend.git backend
-git -C backend checkout --detach a3c0b4e5240733c55b6b3358946a6e8e736e91de
+git -C backend checkout --detach cf4a449b0b29ad2a48bd80962b0eca1c182fcc5a
 git clone https://github.com/hyperloop-finance/option-market-frontend.git frontend
-git -C frontend checkout --detach fc07e73745a1a28731385802392705cf02bcd450
+git -C frontend checkout --detach e2560500d3bdc895e2e5b9863b7f68b27c327ba6
 ./backend/ops/local.sh
 ```
 
 With both private checkouts already present, run only the final command. Open [the local market](http://127.0.0.1:3187). Choose Writer and inspect NFT 9 to offer a put, then switch to Buyer and select Buy put in the market table to review the payoff and purchase it. Under Settlement, example #7 shows a 1 BTC put with an 80,000 strike, a 3,000 premium and a 50,000 fixing. The buyer receives 30,000 USDC and the writer reclaims 50,000 USDC. The premium was paid at fill.
 
-The stack runs official v3 factory, pool and NFT manager bytecode on a disposable Anvil chain. Tokens, accounts and the fixed 50,000 price are local fixtures. Ctrl+C discards the chain. No public deployment or audit has taken place. The direct-feed adapter can leave reserves locked if suitable rounds are unavailable. Loan attribution, Aave, perps and other products remain research topics.
+The stack runs official v3 factory, pool and NFT manager bytecode on a disposable Anvil chain. Tokens, accounts and the fixed 50,000 price are local fixtures. Ctrl+C discards the chain. The public testnets are separate from this local demo. No independent audit has taken place. The direct-feed adapter can leave reserves locked if suitable rounds are unavailable. Loan attribution, Aave, perps and other products remain research topics.
 
 ## Where demand comes from
 

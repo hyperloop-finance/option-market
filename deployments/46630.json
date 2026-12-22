@@ -1,0 +1,49 @@
+{
+  "chainId": 46630,
+  "market": "0x76280752b9e2ffc2a043bce0dbc97fe813135554",
+  "underlying": "0xc1790b5495549bff3e4cce51970668ba6061666a",
+  "quote": "0xa3d01377cd4f3de0ae5fa51b06aba09bfd2c463c",
+  "manager": "0x437b0dc5889d91a70eab27816fc346ae9f7674ac",
+  "oracle": "0x2939b1f8bfdea2ea49bafab411273298a02f8bf1",
+  "runtimeSha256": "ce8f2246c7d5546a023d0bf616339bdf6ec6a805af54565246298f2df474913a",
+  "sandbox": false,
+  "faucet": [
+    {
+      "address": "0xa3d01377cd4f3de0ae5fa51b06aba09bfd2c463c",
+      "symbol": "tUSDC",
+      "decimals": 6,
+      "runtimeSha256": "d0311a31f6926ec26c920648cd592e059e4b2fcd199ce4e95805bd16fe32c3e5"
+    },
+    {
+      "address": "0xc1790b5495549bff3e4cce51970668ba6061666a",
+      "symbol": "tBTC",
+      "decimals": 8,
+      "runtimeSha256": "edf1d4b6e4153814d59395af45f4be27bb16c77f1f7bb030598813c1b76c2d74"
+    },
+    {
+      "address": "0x16efe1e261576fa05268c8fff74985df50d8f868",
+      "symbol": "tUSDT",
+      "decimals": 6,
+      "runtimeSha256": "d0311a31f6926ec26c920648cd592e059e4b2fcd199ce4e95805bd16fe32c3e5"
+    }
+  ],
+  "fixing": "50000000000",
+  "settlement": "0x222e0b83217b65174c4ca3aba90636e95e9bf226",
+  "factory": "0x54c913c912abaa4ed89ae33f8faf1ed648c76c3a",
+  "pool": "0x6d35b8283c0e18bf150cd92f9ebebf4aaadb38b7",
+  "sourceCommit": "fb14e6209b489693771dc211209d01bb6dbee041",
+  "transactions": {
+    "UniswapV3Factory": "0x5b3e98e15f8a100662b2c206e5092af5a93d87ee797fe41c27fa3fc41024b3ae",
+    "NonfungiblePositionManager": "0xfd7bd0fce5458d4f0da1f2c70a9b85da94347f8fa6336247b58192089b84d98a",
+    "initialize": "0xb64494bec60862683cd7ea7f25c8479aa51be553d00b9f9467012869d17b930e",
+    "TestnetFixing": "0x22dea7f50f055ff4072606ca49113402decd5e3891e9d157e8676d1b83835fbc",
+    "TermMarket": "0xda14a38d7cb519d4ba76df02ddb2c176819b12f6b0d438078ef3cd0a476efde9",
+    "claim": "0x37307903e99d31b24761c2c59be52ee3b4c663fd7c202c522f390f92d7963ac6",
+    "depositApproval": "0x8a4b1519e0d1dc72701cfa1bc44f180bfe80657655cb84c8ae0fe6b89781ae72",
+    "mint": "0x66ab038ad18e3c801d3b8680a8c200d8370f744c3c1964ae570a44da63b57353",
+    "writerApproval": "0xdc03af338b0c5292b15531e072e495d5dc8b852f703a5ac0b4932522a0dac738",
+    "list": "0x1830dbe41fcdcb4b9af7ccf140317d6139110f9ddb2ed30d27cfa875657b1d25"
+  },
+  "seedOrder": 1,
+  "block": 167768611
+}
