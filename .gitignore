@@ -1,7 +1,6 @@
 # Independent checkouts. Never vendor private services here.
 /frontend/
 /backend/
-/contracts/
 .DS_Store
 .local/
 .env*

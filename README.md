@@ -4,21 +4,30 @@
 
 [Read the research paper (PDF)](whitepaper/Hyperloop%20-%20Term%20Liquidity%20Options%20-%20Research%20v1.pdf) · [Awakening contracts](https://github.com/hyperloop-finance/awakening-contracts) · [Hyperloop Finance](https://www.hyperloop-fi.xyz/)
 
+## Contracts
+
+The public [Foundry project](contracts/) lives alongside the whitepaper. See the [contract guide](contracts/README.md) for settlement rules, assumptions and risks. To run the contract checks with Foundry 1.7.1, Python 3 and npm, start at the repository root.
+
+```sh
+cd contracts
+forge fmt --check
+forge test -vv
+python3 integration/uniswap.py
+```
+
 ## Local release · 2026-12-20
 
 This release implements the Uniswap v3 design in the paper. It includes writer-authorized listings, atomic liquidity withdrawal and premium transfer, segregated accounting, fixed-maturity settlement and separate buyer and writer claims. Each offer fills once in full. The market accepts single-sided quote principal. Moving capital out of a position ends its participation in the pool until the owner independently redeposits it.
 
 | Local directory | Repository | Verified revision |
 | --- | --- | --- |
-| `contracts/` | Public | [`93b4def6bd3c43a40c618c910fe49652c80ca630`](https://github.com/hyperloop-finance/option-market-contracts/commit/93b4def6bd3c43a40c618c910fe49652c80ca630) |
+| [`contracts/`](contracts/) | Public · this repository | [Original release `93b4def`](https://github.com/hyperloop-finance/option-market/commit/93b4def6bd3c43a40c618c910fe49652c80ca630) |
 | `backend/` | Private | [`a3c0b4e5240733c55b6b3358946a6e8e736e91de`](https://github.com/hyperloop-finance/option-market-backend/commit/a3c0b4e5240733c55b6b3358946a6e8e736e91de) |
 | `frontend/` | Private | [`8142c311a2a1d3ca351d182e50058d37b8fd299f`](https://github.com/hyperloop-finance/option-market-frontend/commit/8142c311a2a1d3ca351d182e50058d37b8fd299f) |
 
-The component repositories are independent checkouts. Only the contracts and research are public. Access to both private repositories is required for the full app. From a fresh clone of this repository with Foundry 1.7.1, Java 21, Node 22+, pnpm 9.14.4, npm, curl and Python 3 installed, run the following commands.
+The frontend and backend are independent private checkouts. This repository includes the contracts and research. Access to both private repositories is required for the full app. From a fresh clone of this repository with Foundry 1.7.1, Java 21, Node 22+, pnpm 9.14.4, npm, curl and Python 3 installed, run the following commands.
 
 ```sh
-git clone https://github.com/hyperloop-finance/option-market-contracts.git contracts
-git -C contracts checkout --detach 93b4def6bd3c43a40c618c910fe49652c80ca630
 git clone https://github.com/hyperloop-finance/option-market-backend.git backend
 git -C backend checkout --detach a3c0b4e5240733c55b6b3358946a6e8e736e91de
 git clone https://github.com/hyperloop-finance/option-market-frontend.git frontend
@@ -26,7 +35,7 @@ git -C frontend checkout --detach 8142c311a2a1d3ca351d182e50058d37b8fd299f
 ./backend/ops/local.sh
 ```
 
-With the three pinned directories already present, run only the final command. Open [the local market](http://127.0.0.1:3187). Choose Writer and inspect NFT 9 to offer a put, then switch to Buyer and select Buy put in the market table to review the payoff and purchase it. Under Settlement, example #7 shows a 1 BTC put with an 80,000 strike, a 3,000 premium and a 50,000 fixing. The buyer receives 30,000 USDC and the writer reclaims 50,000 USDC. The premium was paid at fill.
+With both private checkouts already present, run only the final command. Open [the local market](http://127.0.0.1:3187). Choose Writer and inspect NFT 9 to offer a put, then switch to Buyer and select Buy put in the market table to review the payoff and purchase it. Under Settlement, example #7 shows a 1 BTC put with an 80,000 strike, a 3,000 premium and a 50,000 fixing. The buyer receives 30,000 USDC and the writer reclaims 50,000 USDC. The premium was paid at fill.
 
 The stack runs official v3 factory, pool and NFT manager bytecode on a disposable Anvil chain. Tokens, accounts and the fixed 50,000 price are local fixtures. Ctrl+C discards the chain. No public deployment or audit has taken place. The direct-feed adapter can leave reserves locked if suitable rounds are unavailable. Loan attribution, Aave, perps and other products remain research topics.
 
