@@ -1,5 +1,9 @@
 # Hyperloop Term Liquidity Options
 
+For the two-sided order book, partial fills, covered calls and series reserves see the [V2 exchange guide](EXCHANGE.md). Both implementations are available in this repository.
+
+## Original put market · V1
+
 An immutable BTC / USDC European put market funded from single-sided Uniswap v3 positions. [Whitepaper](../whitepaper/Hyperloop%20-%20Term%20Liquidity%20Options%20-%20Research%20v1.pdf) · [Public interface](src/interfaces/ITermMarket.sol) · [Versioned ABIs](abi/)
 
 **Research implementation.** Deployed on two public testnets only. No independent audit. Local and public fixtures use freely mintable tokens and a synthetic price. Do not use real assets.

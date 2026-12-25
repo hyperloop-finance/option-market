@@ -1,8 +1,12 @@
 # Hyperloop Option Market
 
-**Term Liquidity Options (TLO) · A testnet BTC / USDC put market funded by Uniswap v3 positions.**
+**BTC / USDC European options funded by single-sided Uniswap v3 positions. Test assets only.**
 
 [Read the research paper (PDF)](whitepaper/Hyperloop%20-%20Term%20Liquidity%20Options%20-%20Research%20v1.pdf) · [Awakening contracts](https://github.com/hyperloop-finance/awakening-contracts) · [Hyperloop Finance](https://www.hyperloop-fi.xyz/)
+
+## European option book · V2
+
+The [exchange guide](contracts/EXCHANGE.md) describes the two-sided book, partial fills, escrow, transferable long exposure and expiry claims. A TLO put removes strike × size in USDC from the LP at issuance. A covered call removes the full underlying quantity in BTC. Premium is always paid in USDC. Each series has its own reserve. The simulated index and future fixings are public. V1 remains separate and callable.
 
 ## Contracts
 
@@ -15,7 +19,7 @@ forge test -vv
 python3 integration/uniswap.py
 ```
 
-## Public testnets · 2026-12-21
+## Original put market · V1 · 2026-12-21
 
 Contracts were built from [fb14e62](https://github.com/hyperloop-finance/option-market-contract/commit/fb14e6209b489693771dc211209d01bb6dbee041). Markets use separate v3 deployments and the same permissionless test assets as Awakening. Funds have no monetary value. The deterministic expiry price is **50,000 tUSDC per BTC** for every maturity.
 
@@ -24,9 +28,9 @@ Contracts were built from [fb14e62](https://github.com/hyperloop-finance/option-
 | Arbitrum Sepolia · 421614 | [0x392c591b618e3a4b8094bb724b210e0f3e2fcd99](https://sepolia.arbiscan.io/address/0x392c591b618e3a4b8094bb724b210e0f3e2fcd99) | [Addresses and transactions](deployments/421614.json) |
 | Robinhood Testnet · 46630 | [0x76280752b9e2ffc2a043bce0dbc97fe813135554](https://explorer.testnet.chain.robinhood.com/address/0x76280752b9e2ffc2a043bce0dbc97fe813135554) | [Addresses and transactions](deployments/46630.json) |
 
-With the pinned private checkouts below, run `./backend/ops/testnets.sh` and open [the testnet app](http://127.0.0.1:3189). Connect an injected wallet with test ETH on the selected network. Faucet mints 1,000 tUSDC, tBTC or tUSDT per request. Use tUSDC to buy a put or deposit 900 into a v3 NFT to write a put. tUSDT is for faucet testing only. Both markets launched with one 0.01 BTC put at an 80,000 strike, a 30 tUSDC premium, a seven-day offer window and a 30-day maturity. Anyone may fill an open offer once.
+With the original private checkouts below, run `./backend/ops/testnets.sh` and open [the testnet app](http://127.0.0.1:3189). Connect an injected wallet with test ETH on the selected network. Faucet mints 1,000 tUSDC, tBTC or tUSDT per request. Use tUSDC to buy a put or deposit 900 into a v3 NFT to write a put. tUSDT is for faucet testing only. Both markets launched with one 0.01 BTC put at an 80,000 strike, a 30 tUSDC premium, a seven-day offer window and a 30-day maturity. Anyone may fill an open offer once.
 
-## Implementation and local demo
+## Original implementation and local demo
 
 This release implements the Uniswap v3 design in the paper. It includes writer-authorized listings, atomic liquidity withdrawal and premium transfer, a dedicated vault per fill, fixed-maturity settlement and separate buyer and writer claims. Each offer fills once in full. The market accepts single-sided quote principal. Moving capital out of a position ends its participation in the pool until the owner independently redeposits it.
 

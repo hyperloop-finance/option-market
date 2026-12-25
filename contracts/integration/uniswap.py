@@ -22,5 +22,5 @@ for package, version, name, sha in [
         data = json.load(tf.extractfile(f"package/artifacts/contracts/{name}.sol/{name}.json"))
     (cache / (name + ".json")).write_text(json.dumps({"abi": data["abi"], "bytecode": {"object": data["bytecode"]}}))
     (cache / (name + ".bin")).write_bytes(bytes.fromhex(data["bytecode"][2:]))
-subprocess.run(["forge", "test", "--match-contract", "UniswapIntegration", "-vv"],
+subprocess.run(["forge", "test", "-vv"],
                cwd=root, env=dict(os.environ, FOUNDRY_PROFILE="upstream"), check=True)

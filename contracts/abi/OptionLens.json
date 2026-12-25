@@ -1,0 +1,284 @@
+[
+  {
+    "type": "constructor",
+    "inputs": [
+      {
+        "name": "target",
+        "type": "address",
+        "internalType": "contract OptionBook"
+      }
+    ],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "book",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address",
+        "internalType": "contract OptionBook"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "clearing",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address",
+        "internalType": "contract ClearingHouse"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "instruments",
+    "inputs": [
+      {
+        "name": "start",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "count",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "rows",
+        "type": "tuple[]",
+        "internalType": "struct OptionLens.Row[]",
+        "components": [
+          {
+            "name": "key",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          },
+          {
+            "name": "expiry",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "strike",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "isCall",
+            "type": "bool",
+            "internalType": "bool"
+          },
+          {
+            "name": "vault",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "issued",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "outstanding",
+            "type": "uint128",
+            "internalType": "uint128"
+          },
+          {
+            "name": "recorded",
+            "type": "bool",
+            "internalType": "bool"
+          },
+          {
+            "name": "fixing",
+            "type": "uint128",
+            "internalType": "uint128"
+          },
+          {
+            "name": "allocated",
+            "type": "bool",
+            "internalType": "bool"
+          },
+          {
+            "name": "longPool",
+            "type": "uint128",
+            "internalType": "uint128"
+          },
+          {
+            "name": "redeemedLong",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "redeemedShort",
+            "type": "uint64",
+            "internalType": "uint64"
+          }
+        ]
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "positions",
+    "inputs": [
+      {
+        "name": "account",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "keys",
+        "type": "bytes32[]",
+        "internalType": "bytes32[]"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "rows",
+        "type": "tuple[]",
+        "internalType": "struct OptionLens.WalletRow[]",
+        "components": [
+          {
+            "name": "key",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          },
+          {
+            "name": "longs",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "shorts",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "forSale",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "longPaid",
+            "type": "bool",
+            "internalType": "bool"
+          },
+          {
+            "name": "shortPaid",
+            "type": "bool",
+            "internalType": "bool"
+          },
+          {
+            "name": "longDue",
+            "type": "uint128",
+            "internalType": "uint128"
+          },
+          {
+            "name": "shortDue",
+            "type": "uint128",
+            "internalType": "uint128"
+          },
+          {
+            "name": "longReceived",
+            "type": "uint128",
+            "internalType": "uint128"
+          },
+          {
+            "name": "shortReceived",
+            "type": "uint128",
+            "internalType": "uint128"
+          }
+        ]
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "summary",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "market",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "manager",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "btc",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "usd",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "oracle",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "house",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "settlement",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "seriesCount",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "orderCount",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "tradeCount",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "escrowed",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "lockedBase",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "lockedQuote",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "error",
+    "name": "BadPage",
+    "inputs": []
+  }
+]

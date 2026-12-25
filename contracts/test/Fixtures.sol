@@ -13,6 +13,10 @@ contract TestCoin {
         decimals = d;
     }
 
+    function faucet() external {
+        mint(msg.sender, 1000 * 10 ** decimals);
+    }
+
     function mint(address to, uint256 n) public {
         balanceOf[to] += n;
     }
