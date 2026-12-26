@@ -8,6 +8,15 @@
 
 The [exchange guide](contracts/EXCHANGE.md) describes the two-sided book, partial fills, escrow, transferable long exposure and expiry claims. A TLO put removes strike × size in USDC from the LP at issuance. A covered call removes the full underlying quantity in BTC. Premium is always paid in USDC. Each series has its own reserve. The simulated index and future fixings are public. V1 remains separate and callable.
 
+The [deployed source](https://github.com/hyperloop-finance/option-market-contract/commit/c381cf1c12e4eda378bbcd979ae90913be6ed4b9) is `c381cf1`. Select a network below after [starting the app](#local-and-testnet-apps).
+
+| Network | V2 option book | Release record |
+| --- | --- | --- |
+| [Arbitrum Sepolia · 421614](http://127.0.0.1:3189/?chainId=421614) | [0xcfa29ba47b5bd7e1e808868bb46f33b49e77bf58](https://sepolia.arbiscan.io/address/0xcfa29ba47b5bd7e1e808868bb46f33b49e77bf58) | [Contracts and transactions](deployments/v2/421614.json) |
+| [Robinhood Testnet · 46630](http://127.0.0.1:3189/?chainId=46630) | [0x1112e1e7a4d95392421704530e60d113e5b9833e](https://explorer.testnet.chain.robinhood.com/address/0x1112e1e7a4d95392421704530e60d113e5b9833e) | [Contracts and transactions](deployments/v2/46630.json) |
+
+Each market opened with 132 orders across 54 contracts. The first three expiries are 27 December 2026, 2 January 2027 and 23 January 2027 at 08:00 UTC. Quotes can fill or expire. The simulated BTC index moves between 76,000 and 84,000 over a six-hour cycle. Each of these expiries fixes at **81,333.333333 tUSDC per BTC**. There is no live BTC price feed in this release. The contracts have not been independently audited.
+
 ## Contracts
 
 The public [Foundry project](contracts/) lives alongside the whitepaper. See the [contract guide](contracts/README.md) for settlement rules, assumptions and risks. To run the contract checks with Foundry 1.7.1, Python 3 and npm, start at the repository root.
@@ -28,33 +37,37 @@ Contracts were built from [fb14e62](https://github.com/hyperloop-finance/option-
 | Arbitrum Sepolia · 421614 | [0x392c591b618e3a4b8094bb724b210e0f3e2fcd99](https://sepolia.arbiscan.io/address/0x392c591b618e3a4b8094bb724b210e0f3e2fcd99) | [Addresses and transactions](deployments/421614.json) |
 | Robinhood Testnet · 46630 | [0x76280752b9e2ffc2a043bce0dbc97fe813135554](https://explorer.testnet.chain.robinhood.com/address/0x76280752b9e2ffc2a043bce0dbc97fe813135554) | [Addresses and transactions](deployments/46630.json) |
 
-With the original private checkouts below, run `./backend/ops/testnets.sh` and open [the testnet app](http://127.0.0.1:3189). Connect an injected wallet with test ETH on the selected network. Faucet mints 1,000 tUSDC, tBTC or tUSDT per request. Use tUSDC to buy a put or deposit 900 into a v3 NFT to write a put. tUSDT is for faucet testing only. Both markets launched with one 0.01 BTC put at an 80,000 strike, a 30 tUSDC premium, a seven-day offer window and a 30-day maturity. Anyone may fill an open offer once.
+Use [Legacy puts](http://127.0.0.1:3189/legacy) for the original offers and claims. V1 and V2 approvals and balances are separate. Both V1 markets launched with one 0.01 BTC put at an 80,000 strike, a 30 tUSDC premium, a seven-day offer window and a 30-day maturity. Anyone may fill an open offer once.
 
-## Original implementation and local demo
+### Original implementation
 
 This release implements the Uniswap v3 design in the paper. It includes writer-authorized listings, atomic liquidity withdrawal and premium transfer, a dedicated vault per fill, fixed-maturity settlement and separate buyer and writer claims. Each offer fills once in full. The market accepts single-sided quote principal. Moving capital out of a position ends its participation in the pool until the owner independently redeposits it.
 
 The market deploys a shared settlement contract and creates an immutable vault for each fill. All strikes at a given maturity share the recorded price. Public listings remain available in the app. The [contract API](contracts/src/interfaces/ITermMarket.sol) also accepts a private signed quote from a writer. The [loan coverage lens](contracts/src/periphery/LoanCoverageLens.sol) checks matching terms but does not assign a put to a loan.
 
+## Local and testnet apps
+
 | Local directory | Repository | Verified revision |
 | --- | --- | --- |
 | [`contracts/`](contracts/) | Public · this repository | [Same revision as this checkout](contracts/README.md) |
-| `backend/` | Private | [`cf4a449b0b29ad2a48bd80962b0eca1c182fcc5a`](https://github.com/hyperloop-finance/option-market-backend/commit/cf4a449b0b29ad2a48bd80962b0eca1c182fcc5a) |
-| `frontend/` | Private | [`6b8ae02b90b660abf9c6a26deaad2a22aae22faf`](https://github.com/hyperloop-finance/option-market-frontend/commit/6b8ae02b90b660abf9c6a26deaad2a22aae22faf) |
+| `backend/` | Private | [`e6109f31563c0a21d7382acdb7e962d5552d3231`](https://github.com/hyperloop-finance/option-market-backend/commit/e6109f31563c0a21d7382acdb7e962d5552d3231) |
+| `frontend/` | Private | [`e1e9c0f9888157cde04237b55b0c0d570c68946b`](https://github.com/hyperloop-finance/option-market-frontend/commit/e1e9c0f9888157cde04237b55b0c0d570c68946b) |
 
 The frontend and backend are independent private checkouts. This repository includes the contracts and research. Access to both private repositories is required for the full app. From a fresh clone of this repository with Foundry 1.7.1, Java 21, Node 22+, pnpm 9.14.4, npm, curl and Python 3 installed, run the following commands.
 
 ```sh
 git clone https://github.com/hyperloop-finance/option-market-backend.git backend
-git -C backend checkout --detach cf4a449b0b29ad2a48bd80962b0eca1c182fcc5a
+git -C backend checkout --detach e6109f31563c0a21d7382acdb7e962d5552d3231
 git clone https://github.com/hyperloop-finance/option-market-frontend.git frontend
-git -C frontend checkout --detach 6b8ae02b90b660abf9c6a26deaad2a22aae22faf
+git -C frontend checkout --detach e1e9c0f9888157cde04237b55b0c0d570c68946b
 ./backend/ops/local.sh
 ```
 
-With both private checkouts already present, run only the final command. Open [the local market](http://127.0.0.1:3187). Choose Writer and inspect NFT 9 to offer a put, then switch to Buyer and select Buy put in the market table to review the payoff and purchase it. Under Settlement, example #7 shows a 1 BTC put with an 80,000 strike, a 3,000 premium and a 50,000 fixing. The buyer receives 30,000 USDC and the writer reclaims 50,000 USDC. The premium was paid at fill.
+If both private revisions are already present, run only the last command. Open [the local desk](http://127.0.0.1:3187). No browser wallet is required. Select an ask to buy, review the premium and confirm. Open Positions to sell a long into a bid. Use Liquidity to mint a single-sided NFT and write against its principal. Builder models up to eight contracts at one expiry. Each order requires its own review and execution.
 
-The stack runs official v3 factory, pool and NFT manager bytecode on a disposable Anvil chain. Tokens, accounts and the fixed 50,000 price are local fixtures. Ctrl+C discards the chain. The public testnets are separate from this local demo. No independent audit has taken place. The direct-feed adapter can leave reserves locked if suitable rounds are unavailable. Loan attribution, Aave, perps and other products remain research topics.
+The local script runs upstream v3 factory, pool and NFT manager bytecode on a disposable Anvil chain. Ctrl+C discards that chain. The [local V1 settlement example](http://127.0.0.1:3187/legacy) uses a 50,000 fixing. The V1 direct-feed adapter can leave reserves locked if suitable rounds are unavailable.
+
+For the public testnets, run `./backend/ops/testnets.sh` in a separate terminal. Open [the testnet desk](http://127.0.0.1:3189). A browser wallet and test ETH on the selected chain are required to transact. Faucet mints 1,000 tUSDC, tBTC or tUSDT per request. Use tUSDC to pay premium or fund a put and tBTC to fund a call. tUSDT is for faucet testing only.
 
 ## Where demand comes from
 
@@ -72,7 +85,7 @@ Our first proposal, **Term Liquidity Options (TLO)**, lets Uniswap v3 liquidity 
 | Aave suppliers | How much supplied capital could a participant withdraw and commit after accounting for outstanding debt and available liquidity? |
 | Hyperliquid liquidity providers | When could a vault participant withdraw capital for option reserves, given lockups and changes in vault equity? |
 
-Each participant would opt in. Only assets transferred into a dedicated reserve would count toward its coverage. None of these integrations is live.
+Each participant would opt in. Only assets transferred into a dedicated reserve would count toward its coverage. The V2 testnets support Uniswap v3. Lending and perpetual sources remain research topics.
 
 ## How Uniswap LP capital supplies protection
 

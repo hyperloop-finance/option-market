@@ -1,0 +1,67 @@
+{
+  "version": 2,
+  "chainId": 421614,
+  "sandbox": false,
+  "book": "0xcfa29ba47b5bd7e1e808868bb46f33b49e77bf58",
+  "lens": "0xc9658eb5e38128634b51ba12b154e9e196dd6a81",
+  "clearing": "0x8ca03847947f5f1f9f4406da715a88fadbabd37a",
+  "settlement": "0x6ae31edc7c04839e3837442417edcec6e63e9649",
+  "maker": "0x6d6edcad36505e6faa7d3465fe3f6ee437d976a7",
+  "oracle": "0x61c744f5ee73db29352f9c9f078ea08a81e45ea2",
+  "underlying": "0xc1790b5495549bff3e4cce51970668ba6061666a",
+  "quote": "0xa3d01377cd4f3de0ae5fa51b06aba09bfd2c463c",
+  "manager": "0xff5344758fdd0da106564647027c65c7e3f1cbef",
+  "runtime": {
+    "book": "21dd3da88181f07de7959ca42b6e7fa132acf17fe609b9d26a85c45abc74679a",
+    "lens": "3e73f8b3cb1dd7b605279484ffd375082bbbff49ccb64e86058fa879262f087d",
+    "clearing": "475b952a7b47e476f634cc46b70a337fb9d58ebe5f666b7303e9eba725ad8e5e",
+    "settlement": "f3f456ce7100ffd3d98f29ee1bf5a84a091950addeaee4a916d616aff847076d",
+    "maker": "494f3cf13b37296d5561f772ae904e782233a8b735c56d372816534bc2e26f50",
+    "oracle": "14adbe4fb9788fa5aea3b6a5af11e8f8ab55626e69bb34bb04d371d64a3e3ea5",
+    "underlying": "edf1d4b6e4153814d59395af45f4be27bb16c77f1f7bb030598813c1b76c2d74",
+    "quote": "d0311a31f6926ec26c920648cd592e059e4b2fcd199ce4e95805bd16fe32c3e5",
+    "manager": "1cd378cffe659519f81c8bc75724d9cd239d9bc7a6df1ff7e0f75fee2b18eee1"
+  },
+  "faucet": [
+    {
+      "address": "0xa3d01377cd4f3de0ae5fa51b06aba09bfd2c463c",
+      "symbol": "tUSDC",
+      "decimals": 6,
+      "runtimeSha256": "d0311a31f6926ec26c920648cd592e059e4b2fcd199ce4e95805bd16fe32c3e5"
+    },
+    {
+      "address": "0xc1790b5495549bff3e4cce51970668ba6061666a",
+      "symbol": "tBTC",
+      "decimals": 8,
+      "runtimeSha256": "edf1d4b6e4153814d59395af45f4be27bb16c77f1f7bb030598813c1b76c2d74"
+    },
+    {
+      "address": "0x16efe1e261576fa05268c8fff74985df50d8f868",
+      "symbol": "tUSDT",
+      "decimals": 6,
+      "runtimeSha256": "d0311a31f6926ec26c920648cd592e059e4b2fcd199ce4e95805bd16fe32c3e5"
+    }
+  ],
+  "sourceCommit": "c381cf1c12e4eda378bbcd979ae90913be6ed4b9",
+  "block": 341089659,
+  "transactions": {
+    "TestnetIndex": "0x2e5a2a88f41006c498994f8f12299d9d1d95e5601d7926439b6fa0437efc5211",
+    "OptionBook": "0xf9393f56608bcdfe4de2fe1fd33dae819ae488815781b632cd43e69db91fb148",
+    "OptionLens": "0x1292be03cd1700e6adbf624f899625aa67ca2c6847d51173005544f47aa76eb0",
+    "ScenarioMaker": "0xca46ab1bbe2a74ed9150ad93b316d2ee1496b0de134d9a216608e6d5028e5cb5",
+    "quotes-1798358400-0": "0xd0534b280728462163e81ee867eda05d4024e1301ff9650e2c5ff8e9b50c6e62",
+    "quotes-1798358400-8": "0x01991a8b159738ab2ff087d78ae9d6ea33c9e720495f878992c9eef77b6041af",
+    "quotes-1798358400-16": "0xda7fbc7748121650af7dd0c39044647d7a82084727486dcdff99487774ef89e2",
+    "quotes-1798876800-0": "0x1bd9fceace4eccda74e85b010d59f2f04b94980e9ff56a3805977b415550ee29",
+    "quotes-1798876800-8": "0x4dc3127ea0b8af5628eaade5ffe4763670f580c69522621892f67949becc136b",
+    "quotes-1798876800-16": "0xd0a7770a60a7961844a33c2a47555a671d67d2c465b3df511ad9eb0f032f29aa",
+    "quotes-1800691200-0": "0xe82fcdc47f843efd7b6aec75b0a5f89f8d90213fc850410f46617060aeca2cdd",
+    "quotes-1800691200-8": "0x6c80b41d69d3a484a9a5a5d42d553a98932a1e501e2f09cb9aa537188bd18f33",
+    "quotes-1800691200-16": "0x9a7b2238fa8ca803900ca4f6988845bc076b7ce47a3bc7630595a95f5bf8fa69"
+  },
+  "seedExpiries": [
+    1798358400,
+    1798876800,
+    1800691200
+  ]
+}
