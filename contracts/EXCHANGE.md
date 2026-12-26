@@ -1,5 +1,7 @@
 # European option book · V2
 
+The [Chainlink release](CHAINLINK.md) uses the same clearing and order interfaces with new, independently funded books. The deterministic prices and round 1 below apply only to the original scenario deployment.
+
 This testnet release adds a separate order book and clearing system alongside the [original put market](README.md). Both use single-sided Uniswap v3 principal. The put implements Term Liquidity Options. The covered call is an extension with its own BTC reserve. V1 quotes, approvals and claims stay in V1. There is no migration or shared collateral.
 
 **Only use freely mintable test tokens.** The example price and future fixings are public functions of time. Their purpose is to make settlement reproducible. No independent audit or production oracle validation has been performed.

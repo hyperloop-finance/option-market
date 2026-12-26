@@ -14,6 +14,90 @@ import sys
 sys.dont_write_bytecode = True
 import testnet as tx
 
+# Chainlink directory. Asset prices are BTC/USD with one test USDC defined as one USD.
+FEED = "0x56a43eb56da12c0dc1d972acb089c06a5def8e69"
+ARBITRUM_ROUTER = "0x2a9c5afb0d0e4bab2bcdae109ec4b0c4be15a165"
+ROBINHOOD_ROUTER = "0x30d197c6f5be050d5525dd94d01760facdb67e7c"
+DESTINATION = 2032988798112970440
+ORIGIN = 3478487238524512106
+
+
+def words(payload):
+    tx.require(payload.startswith("0x") and len(payload)>2 and (len(payload)-2)%64 == 0, "Malformed result")
+    return tuple(int(payload[i:i+64],16) for i in range(2,len(payload),64))
+
+
+def relay_budget(fee):
+    maximum=(fee*110+99)//100
+    tx.require(0<maximum<=500_000_000_000_000,"Check CCIP test fee")
+    return maximum
+
+
+def check_index(observation, now):
+    rid, atoms, updated = observation
+    tx.require(rid > 0 and 0 < atoms < 2**64 and 0 <= now - updated <= 900, "Stale or invalid BTC/USD feed")
+    return atoms / 10**6
+
+
+def grid(spot):
+    tx.require(10_000 <= spot <= 500_000, "Review demonstration strikes outside the supported range")
+    step = 1000 * max(1,round(spot / 50_000))
+    center = int(spot / step + .5)*step
+    return center, [center + step*k for k in [-6,-4,-2,-1,0,1,2,4,6]]
+
+
+def current(source):
+    previous=tx.url
+    try:
+        tx.url=tx.NETWORKS[421614]
+        tx.require(int(tx.rpc("eth_chainId"),16)==421614, "Wrong Chainlink network")
+        tx.require(address(source,"feed()")==FEED and address(source,"router()")==ARBITRUM_ROUTER, "Source mismatch")
+        observed=words(tx.read(source,"latest()"))
+        at=int(tx.rpc("eth_getBlockByNumber", "latest", False)["timestamp"],16)
+        return observed,check_index(observed,at)
+    finally:
+        tx.url=previous
+
+
+def validate_source_network():
+    tx.require(int(tx.read(FEED,"decimals()"),16)==8 and
+               bytes.fromhex(tx.read(FEED,"description()")[130:]).rstrip(bytes(1))==b"BTC / USD","Wrong feed")
+    rid,value,_,updated,answered=words(tx.read(FEED,"latestRoundData()"))
+    tx.require(answered>=rid and int(tx.read(ARBITRUM_ROUTER,"isChainSupported(uint64)",DESTINATION),16)==1,
+               "Incomplete round or unsupported destination")
+    check_index((rid,value//100,updated),int(tx.rpc("eth_getBlockByNumber","latest",False)["timestamp"],16))
+
+
+def deploy_oracle():
+    if chain == 421614:
+        validate_source_network()
+        source = oracle = create("ChainlinkFixing",FEED,ARBITRUM_ROUTER)
+        tx.require(int(tx.read(source,"DESTINATION()"),16)==DESTINATION, "Wrong CCIP selector")
+        source_hash=tx.digest(source)
+    else:
+        arb=json.loads(Path(".local/chainlink-421614.json").read_text())
+        tx.require(arb["sourceCommit"]==sha and arb["chainId"]==421614, "Deploy Arbitrum first from same release")
+        source=arb["oracle"]
+        source_hash=arb["runtime"]["oracle"]
+        prev=tx.url
+        try:
+            tx.url=tx.NETWORKS[421614]
+            validate_source_network()
+            tx.require(tx.digest(source)==source_hash, "Unverified source")
+        finally:
+            tx.url=prev
+        routes=words(tx.read(ROBINHOOD_ROUTER,"getOffRamps()"))
+        tx.require(ORIGIN in routes[2::2], "No CCIP route from Arbitrum")
+        oracle=create("CCIPFixing",ROBINHOOD_ROUTER,source)
+        tx.require(address(oracle,"source()")==source and address(oracle,"router()")==ROBINHOOD_ROUTER and
+                   int(tx.read(oracle,"ORIGIN()"),16)==ORIGIN and
+                   int(tx.read(oracle,"supportsInterface(bytes4)",tx.run("cast","sig","ccipReceive((bytes32,uint64,bytes,bytes,(address,uint256)[]))")),16)==1,
+                   "CCIP link mismatch")
+    current(source)
+    return oracle,dict(kind="chainlink" if chain==421614 else "ccip",sourceChainId=421614,feed=FEED,
+                       source=source,sourceSha256=source_hash,sourceRouter=ARBITRUM_ROUTER,
+                       destinationRouter=ROBINHOOD_ROUTER,windowSeconds=3600)
+
 
 def address(target, sig):
     data = tx.read(target, sig)
@@ -40,32 +124,36 @@ def create(name, *args):
     return send(name, None, payload)["contractAddress"].lower()
 
 
-def level(strike, call, days, depth):
+def level(strike, call, days, depth, spot=80_000, center=80_000):
     # Illustrative quoting convention. Resting premium per BTC, six decimals.
-    # Settlement follows the public scenario, not this zero-rate valuation.
+    # This illustrative zero-rate premium never determines the fixing.
     t = days / 365
-    vol = 0.62 + abs(strike - 80_000) / 100_000
-    d1 = math.log(80_000 / strike) / (vol * math.sqrt(t)) + 0.5 * vol * math.sqrt(t)
+    vol = 0.62 + abs(strike - spot) / 100_000
+    d1 = math.log(spot / strike) / (vol * math.sqrt(t)) + 0.5 * vol * math.sqrt(t)
     d2 = d1 - vol * math.sqrt(t)
     nd = lambda d: 0.5 * math.erfc(-d / math.sqrt(2))
-    c = 80_000 * nd(d1) - strike * nd(d2)
-    mid = max(8, c if call else c + strike - 80_000)
+    c = spot * nd(d1) - strike * nd(d2)
+    mid = max(8, c if call else c + strike - spot)
     half = max(2, round(mid * 0.025)) * (depth + 1)
     bid, ask = max(1, round(mid - half)), round(mid + half)
-    size = (8 + depth * 4) if strike == 80_000 else 5 + strike // 2000 % 4
+    size = (8 + depth * 4) if strike == center else 5 + strike // 2000 % 4
     return f"({strike * 10**6},{str(call).lower()},{bid * 10**6},{ask * 10**6},{size})"
 
 
-def seed(maker, start, preview=False):
+def seed(maker, start, preview=False, spot=None):
     # Three expiries at 08:00 UTC. Each side at the center strike has three levels.
     anchor = (start - 8 * 3600) // 86400 * 86400 + 8 * 3600
     expiries = []
+    if spot is None:
+        spot, center = 80_000, 80_000
+        strikes = [68000,72000,76000,78000,80000,82000,84000,88000,92000]
+    else:
+        center, strikes = grid(spot)
     for days in ([8] if preview else [2, 8, 29]):
         expiry = anchor + days * 86400
         expiries.append(expiry)
-        strikes = [68000,72000,76000,78000,80000,82000,84000,88000,92000]
-        levels = [level(k, call, (expiry - start) / 86400, 0) for k in strikes for call in [True, False]]
-        levels += [level(80000, call, (expiry - start) / 86400, depth)
+        levels = [level(k, call, (expiry - start) / 86400, 0, spot, center) for k in strikes for call in [True, False]]
+        levels += [level(center, call, (expiry - start) / 86400, depth, spot, center)
                    for depth in (1, 2) for call in [True, False]]
         if preview:
             levels = levels[8:10]  # One bid/ask on each wing to exercise the external V3 pool.
@@ -91,7 +179,7 @@ def launch(legacy):
         tx.require([t["address"] for t in tokens] == [tx.CASH,tx.BASE,tx.USDT], "Token list")
         for t in tokens:
             tx.require(tx.digest(t["address"]) == t["runtimeSha256"], "Token code")
-    oracle = create("TestnetIndex")
+    oracle, pricing = deploy_oracle() if args.chainlink else (create("TestnetIndex"), None)
     book = create("OptionBook", manager, btc, cash, oracle)
     clearing = address(book, "clearing()")
     settlement = address(clearing, "settlement()")
@@ -107,12 +195,24 @@ def launch(legacy):
     created = tx.rpc("eth_getTransactionReceipt",tx.hashes["OptionBook"])
     height = int(created["blockNumber"],16)
     start = int(tx.rpc("eth_getBlockByNumber",hex(height),False)["timestamp"],16)
-    expiries = seed(maker,start,args.preview_pair)
+    spot = None
+    if pricing:
+        # Reuse the same observation and order grid after a partial release.
+        reference = tx.state.with_suffix(".reference.json")
+        if not reference.exists():
+            observed, spot = current(pricing["source"])
+            reference.write_text(json.dumps(dict(spot=spot, round=str(observed[0]), updatedAt=observed[2])))
+        snapshot = json.loads(reference.read_text())
+        spot = snapshot["spot"]
+        tx.require(abs(current(pricing["source"])[1]/spot-1)<0.08, "Seed reference moved too far")
+    expiries = seed(maker,start,args.preview_pair,spot)
     count = int(tx.read(book,"orderCount()"),16)
     order_target, series_target = (4, 2) if args.preview_pair else (132, 54)
     tx.require(count >= order_target and int(tx.read(book,"seriesCount()"),16) >= series_target, "Missing levels")
     manifest = dict(version=2, chainId=chain, sandbox=local, **entries, runtime=runtime, faucet=tokens,
                     sourceCommit=sha, block=height, transactions=tx.hashes, seedExpiries=expiries)
+    if pricing:
+        manifest.update(pricing=pricing,seedReference=snapshot)
     output.write_text(json.dumps(manifest, indent=2)+"\n")
     print(chain, book, "orders", count, "manifest", output, flush=True)
 
@@ -123,7 +223,10 @@ if __name__ == "__main__":
     group.add_argument("--local", type=Path, help="Path to legacy Anvil deployment.json")
     group.add_argument("--broadcast", type=int, choices=tx.NETWORKS)
     parser.add_argument("--preview-pair", action="store_true", help="Local fork test using one strike only")
+    parser.add_argument("--chainlink",action="store_true",help="Fresh BTC/USD book, deploy 421614 then 46630")
     args = parser.parse_args()
+    if args.chainlink and args.local:
+        parser.error("Chainlink release requires a public testnet")
     if args.preview_pair and not args.local:
         parser.error("A release must include the full seed")
     local = args.local is not None
@@ -146,10 +249,11 @@ if __name__ == "__main__":
                    sha == tx.run("git","ls-remote","origin","refs/heads/main").split()[0], "Use clean pushed main")
         tx.wallet = ["--keystore",os.environ["TESTNET_KEYSTORE"],"--password-file",os.environ["TESTNET_PASSWORD_FILE"]]
         tx.require(tx.run("cast","wallet","address",*tx.wallet).lower()==tx.SIGNER, "Wrong operator")
-        tx.state = Path(".local") / f"exchange-{chain}-{sha}.json"
+        label = "chainlink" if args.chainlink else "exchange"
+        tx.state = Path(".local") / f"{label}-{chain}-{sha}.json"
         tx.state.parent.mkdir(exist_ok=True)
         tx.hashes = json.loads(tx.state.read_text()) if tx.state.exists() else {}
         path = Path(f"../deployments/{chain}.json")
-        output = tx.state.parent / f"exchange-{chain}.json"
+        output = tx.state.parent / f"{label}-{chain}.json"
         send = tx.send
     launch(json.loads(path.read_text()))

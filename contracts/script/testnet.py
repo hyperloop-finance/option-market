@@ -50,26 +50,33 @@ def digest(address):
     return hashlib.sha256(bytes.fromhex(code[2:])).hexdigest()
 
 
-def send(label, to, data):
+def send(label, to, data, value=0):
+    require(0 <= value <= 500_000_000_000_000 and (not value or to), "Native test fee cap exceeded")
     if label not in hashes:
         tx = dict(data=data, **{"from": SIGNER})
+        if value:
+            tx["value"] = hex(value)
         if to:
             tx["to"] = to
         limit = int(rpc("eth_estimateGas", tx), 16) * 13 // 10 + 50000
         price = int(rpc("eth_gasPrice"), 16) * 12 // 10
         require(price <= 100_000_000 and limit < 16_000_000, "Fee cap exceeded")
-        require(int(rpc("eth_getBalance", SIGNER, "latest"), 16) >= limit*price, "Need test ETH")
+        require(int(rpc("eth_getBalance", SIGNER, "latest"), 16) >= limit*price + value, "Need test ETH")
         nonce = rpc("eth_getTransactionCount", SIGNER, "pending")
         target = [to, data] if to else ["--create", data]
         raw = run("cast", "mktx", "--rpc-url", url, "--chain", str(chain), "--legacy",
                   "--nonce", str(int(nonce, 16)), "--gas-limit", str(limit),
-                  "--gas-price", str(price), *wallet, *target)
+                  "--gas-price", str(price), "--value", str(value), *wallet, *target)
         hashes[label] = run("cast", "keccak", raw)
         tmp = state.with_suffix(".tmp")
         tmp.write_text(json.dumps(hashes))
         tmp.replace(state)
         print(label, hashes[label], flush=True)
-        require(rpc("eth_sendRawTransaction", raw) == hashes[label], "Transaction hash mismatch")
+        try:
+            require(rpc("eth_sendRawTransaction", raw) == hashes[label], "Transaction hash mismatch")
+        except Exception:
+            if not rpc("eth_getTransactionByHash", hashes[label]):
+                raise RuntimeError("Reconcile journalled transaction before resuming: "+hashes[label]) from None
     for _ in range(60):
         receipt = rpc("eth_getTransactionReceipt", hashes[label])
         if receipt:
