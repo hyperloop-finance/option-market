@@ -1,10 +1,41 @@
 """Deployment calculations run without a wallet or an RPC."""
 import unittest
+from unittest.mock import patch
 import exchange
 import testnet as tx
 
 
 class LaunchTest(unittest.TestCase):
+    def test_rpc_transport_recovers_reads_but_never_replays_writes(self):
+        with patch.object(tx, "url", "https://example.invalid", create=True):
+            with patch.object(tx, "run", return_value='{"result":"0x01"}') as run:
+                for method in ("eth_call", "eth_getTransactionReceipt", "eth_sendRawTransaction"):
+                    self.assertEqual(tx.rpc(method), "0x01")
+                    args = run.call_args.args
+                    self.assertIn("--http1.1", args)
+                    if method == "eth_sendRawTransaction":
+                        self.assertNotIn("--retry-all-errors", args)
+                        self.assertEqual(args[args.index("--retry") + 1], "0")
+                    else:
+                        self.assertIn("--retry-all-errors", args)
+                        self.assertEqual(args[args.index("--retry") + 1], "2")
+
+    def test_receiver_uses_the_combined_solidity_artifact(self):
+        receiver = "0x" + "ad" * 20
+        router = "0x" + "14" * 20
+        source = "0x" + "fe" * 20
+        with patch.object(
+            exchange.Path, "read_text", autospec=True, return_value='{"bytecode":{"object":"0xcafe"}}'
+        ) as read:
+            with patch.object(
+                exchange, "send", create=True, return_value={"contractAddress": receiver}
+            ) as send:
+                self.assertEqual(exchange.create("CCIPFixing", router, source), receiver)
+                read.assert_called_once_with(exchange.Path("out/ChainlinkFixing.sol/CCIPFixing.json"))
+                send.assert_called_once_with(
+                    "CCIPFixing", None, "0xcafe" + router[2:].zfill(64) + source[2:].zfill(64)
+                )
+
     def test_levels_straddle_observed_price_and_use_actual_strike(self):
         center, strikes = exchange.grid(49301.23)
         self.assertEqual(center, 49000)

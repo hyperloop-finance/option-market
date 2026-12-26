@@ -6,16 +6,44 @@
 
 ## European option book · V2
 
-The [exchange guide](contracts/EXCHANGE.md) describes the two-sided book, partial fills, escrow, transferable long exposure and expiry claims. A TLO put removes strike × size in USDC from the LP at issuance. A covered call removes the full underlying quantity in BTC. Premium is always paid in USDC. Each series has its own reserve. The simulated index and future fixings are public. V1 remains separate and callable.
+The [exchange guide](contracts/EXCHANGE.md) describes the two-sided book, partial fills, escrow, transferable long exposure and expiry claims. A TLO put removes strike × size in USDC from the LP at issuance. A covered call removes the full underlying quantity in BTC. Premium is always paid in USDC. Each series has its own reserve. [Chainlink BTC/USD](contracts/CHAINLINK.md) determines settlement on the new testnet books. Premiums come from the order book. The local Anvil simulation and earlier releases remain separate.
 
-The [deployed source](https://github.com/hyperloop-finance/option-market-contract/commit/c381cf1c12e4eda378bbcd979ae90913be6ed4b9) is `c381cf1`. Select a network below after [starting the app](#local-and-testnet-apps).
+## Chainlink testnets · 2026-12-26
+
+The contracts were built from [b17b32b](https://github.com/hyperloop-finance/option-market-contract/commit/b17b32be7b41f8aa2cf2f9ad151071029d942efe). Open a network below after [starting the app](#local-and-testnet-apps).
+
+| Network | OptionBook | Settlement adapter | Release record |
+| --- | --- | --- | --- |
+| [Arbitrum Sepolia · 421614](http://127.0.0.1:3191/?chainId=421614) | [0x1429f9d8e7bd4bc6e57e41e58aac380f1c188e88](https://arbitrum-sepolia.blockscout.com/address/0x1429f9d8e7bd4bc6e57e41e58aac380f1c188e88) | [Chainlink BTC/USD](https://arbitrum-sepolia.blockscout.com/address/0xb99732fa58b08a1f5a5e7fb6aa23771ee1209056) | [Contracts and transactions](deployments/chainlink/421614.json) |
+| [Robinhood Testnet · 46630](http://127.0.0.1:3191/?chainId=46630) | [0x5b6d0d981b32e13efeb2d6e4b6aa67eb96b2c0a1](https://explorer.testnet.chain.robinhood.com/address/0x5b6d0d981b32e13efeb2d6e4b6aa67eb96b2c0a1) | [CCIP receiver](https://explorer.testnet.chain.robinhood.com/address/0xf36cd5c414acb904942d31b4def24be4294923f9) | [Contracts and transactions](deployments/chainlink/46630.json) |
+
+Each network opened with 132 demo orders on 54 series. The nine strikes range from 43,000 to 55,000. Expiries are 28 December 2026, 3 January 2027 and 24 January 2027 at 08:00 UTC. Quotes are finite and can expire or fill. These test markets have no independent audit.
+
+One test USDC counts as one USD. The first valid BTC/USD round at or after expiry fixes all strikes and both wings. The adjacent rounds must bracket expiry within one hour each. For Robinhood, anyone can pay the test ETH fee to relay that round from Arbitrum via Chainlink CCIP. Open Settlement and select **Relay via CCIP** if no report has arrived. Delivery precedes settlement and claims. A feed outage, missing round or failed delivery can lock funds indefinitely. See [oracle checks and limitations](contracts/CHAINLINK.md).
+
+### Verified settlement
+
+On 26 December 2026 at 13:26 UTC, one 0.001 tBTC call and one 0.001 tBTC put expired at a 49,000 strike on each network. The adjacent Chainlink rounds were timestamped 13:23:54 and 13:26:23 UTC. Both books fixed at **49,325.68 USD**. The [CCIP message](https://ccip.chain.link/msg/0xd33743da0b08ef138869b12081911c846a05c642ea6f3c3ddd0b6cc2546ae3a1) took 19 minutes and 27 seconds to reach [Robinhood](https://explorer.testnet.chain.robinhood.com/tx/0x6d29db78fc1aa8d55cded3d47d5fab631097239aa1e878c1f510a63f95a263fc).
+
+| Per network | Buyer received | Writer received | Outstanding |
+| --- | ---: | ---: | ---: |
+| Call | 0.00000661 tBTC | 0.00099339 tBTC | 0 |
+| Put | 0 tUSDC | 49 tUSDC | 0 |
+
+The table excludes the 0.02 tUSDC premium per fill and network fees. See the [fills, round data and four pairs of claims](deployments/chainlink/verification.json), the buyer receipts on [Arbitrum](https://arbitrum-sepolia.blockscout.com/tx/0x37ef6241d6a7a586b738344830c9b1c5ecbd25592ab29925131a5559f6a594bd) and [Robinhood](https://explorer.testnet.chain.robinhood.com/tx/0xcbc088cbd0414523db4d52d2483ce5a9fdb1f8e89a6754ed733dad932abcfec1), or the [delivery panel](http://127.0.0.1:3191/?chainId=421614&relay=1798291560).
+
+## Simulated V2 archive
+
+Existing approvals, orders and positions stay with the original books. The UI provides cancellation, release and claims for those positions.
+
+The original V2 deployment used [c381cf1](https://github.com/hyperloop-finance/option-market-contract/commit/c381cf1c12e4eda378bbcd979ae90913be6ed4b9).
 
 | Network | V2 option book | Release record |
 | --- | --- | --- |
-| [Arbitrum Sepolia · 421614](http://127.0.0.1:3189/?chainId=421614) | [0xcfa29ba47b5bd7e1e808868bb46f33b49e77bf58](https://sepolia.arbiscan.io/address/0xcfa29ba47b5bd7e1e808868bb46f33b49e77bf58) | [Contracts and transactions](deployments/v2/421614.json) |
-| [Robinhood Testnet · 46630](http://127.0.0.1:3189/?chainId=46630) | [0x1112e1e7a4d95392421704530e60d113e5b9833e](https://explorer.testnet.chain.robinhood.com/address/0x1112e1e7a4d95392421704530e60d113e5b9833e) | [Contracts and transactions](deployments/v2/46630.json) |
+| [Arbitrum Sepolia · 421614](http://127.0.0.1:3191/?chainId=421614&archive=1) | [0xcfa29ba47b5bd7e1e808868bb46f33b49e77bf58](https://sepolia.arbiscan.io/address/0xcfa29ba47b5bd7e1e808868bb46f33b49e77bf58) | [Contracts and transactions](deployments/v2/421614.json) |
+| [Robinhood Testnet · 46630](http://127.0.0.1:3191/?chainId=46630&archive=1) | [0x1112e1e7a4d95392421704530e60d113e5b9833e](https://explorer.testnet.chain.robinhood.com/address/0x1112e1e7a4d95392421704530e60d113e5b9833e) | [Contracts and transactions](deployments/v2/46630.json) |
 
-Each market opened with 132 orders across 54 contracts. The first three expiries are 27 December 2026, 2 January 2027 and 23 January 2027 at 08:00 UTC. Quotes can fill or expire. The simulated BTC index moves between 76,000 and 84,000 over a six-hour cycle. Each of these expiries fixes at **81,333.333333 tUSDC per BTC**. There is no live BTC price feed in this release. The contracts have not been independently audited.
+Each market opened with 132 orders across 54 contracts. The first three expiries are 27 December 2026, 2 January 2027 and 23 January 2027 at 08:00 UTC. Quotes can fill or expire. The simulated BTC index moves between 76,000 and 84,000 over a six-hour cycle. Each of these expiries fixes at **81,333.333333 tUSDC per BTC**. The archived books keep this simulated fixing after the Chainlink release.
 
 ## Contracts
 
@@ -25,6 +53,7 @@ The public [Foundry project](contracts/) lives alongside the whitepaper. See the
 cd contracts
 forge fmt --check
 forge test -vv
+python3 -B script/test_chainlink.py
 python3 integration/uniswap.py
 ```
 
@@ -37,7 +66,7 @@ Contracts were built from [fb14e62](https://github.com/hyperloop-finance/option-
 | Arbitrum Sepolia · 421614 | [0x392c591b618e3a4b8094bb724b210e0f3e2fcd99](https://sepolia.arbiscan.io/address/0x392c591b618e3a4b8094bb724b210e0f3e2fcd99) | [Addresses and transactions](deployments/421614.json) |
 | Robinhood Testnet · 46630 | [0x76280752b9e2ffc2a043bce0dbc97fe813135554](https://explorer.testnet.chain.robinhood.com/address/0x76280752b9e2ffc2a043bce0dbc97fe813135554) | [Addresses and transactions](deployments/46630.json) |
 
-Use [Legacy puts](http://127.0.0.1:3189/legacy) for the original offers and claims. V1 and V2 approvals and balances are separate. Both V1 markets launched with one 0.01 BTC put at an 80,000 strike, a 30 tUSDC premium, a seven-day offer window and a 30-day maturity. Anyone may fill an open offer once.
+Use [Legacy puts](http://127.0.0.1:3191/legacy) for the original offers and claims. V1 and V2 approvals and balances are separate. Both V1 markets launched with one 0.01 BTC put at an 80,000 strike, a 30 tUSDC premium, a seven-day offer window and a 30-day maturity. Anyone may fill an open offer once.
 
 ### Original implementation
 
@@ -50,16 +79,16 @@ The market deploys a shared settlement contract and creates an immutable vault f
 | Local directory | Repository | Verified revision |
 | --- | --- | --- |
 | [`contracts/`](contracts/) | Public · this repository | [Same revision as this checkout](contracts/README.md) |
-| `backend/` | Private | [`e6109f31563c0a21d7382acdb7e962d5552d3231`](https://github.com/hyperloop-finance/option-market-backend/commit/e6109f31563c0a21d7382acdb7e962d5552d3231) |
-| `frontend/` | Private | [`931d3b3b1db58fcd2e2d5df17eb71ea5fd98f935`](https://github.com/hyperloop-finance/option-market-frontend/commit/931d3b3b1db58fcd2e2d5df17eb71ea5fd98f935) |
+| `backend/` | Private | [`b4f710bd5828ce9c4ece1d66e239aff2d59830ab`](https://github.com/hyperloop-finance/option-market-backend/commit/b4f710bd5828ce9c4ece1d66e239aff2d59830ab) |
+| `frontend/` | Private | [`e5345fd4fc7012cf6ea614fa3fe9f1825bcd6878`](https://github.com/hyperloop-finance/option-market-frontend/commit/e5345fd4fc7012cf6ea614fa3fe9f1825bcd6878) |
 
 The frontend and backend are independent private checkouts. This repository includes the contracts and research. Access to both private repositories is required for the full app. From a fresh clone of this repository with Foundry 1.7.1, Java 21, Node 22+, pnpm 9.14.4, npm, curl and Python 3 installed, run the following commands.
 
 ```sh
 git clone https://github.com/hyperloop-finance/option-market-backend.git backend
-git -C backend checkout --detach e6109f31563c0a21d7382acdb7e962d5552d3231
+git -C backend checkout --detach b4f710bd5828ce9c4ece1d66e239aff2d59830ab
 git clone https://github.com/hyperloop-finance/option-market-frontend.git frontend
-git -C frontend checkout --detach 931d3b3b1db58fcd2e2d5df17eb71ea5fd98f935
+git -C frontend checkout --detach e5345fd4fc7012cf6ea614fa3fe9f1825bcd6878
 ./backend/ops/local.sh
 ```
 
@@ -67,7 +96,7 @@ If both private revisions are already present, run only the last command. Open [
 
 The local script runs upstream v3 factory, pool and NFT manager bytecode on a disposable Anvil chain. Ctrl+C discards that chain. The [local V1 settlement example](http://127.0.0.1:3187/legacy) uses a 50,000 fixing. The V1 direct-feed adapter can leave reserves locked if suitable rounds are unavailable.
 
-For the public testnets, run `./backend/ops/testnets.sh` in a separate terminal. Open [the testnet desk](http://127.0.0.1:3189). A browser wallet and test ETH on the selected chain are required to transact. Faucet mints 1,000 tUSDC, tBTC or tUSDT per request. Use tUSDC to pay premium or fund a put and tBTC to fund a call. tUSDT is for faucet testing only.
+For the public testnets, run `./backend/ops/testnets.sh` in a separate terminal. Open [the testnet desk](http://127.0.0.1:3191). A browser wallet and test ETH on the selected chain are required to transact. Faucet mints 1,000 tUSDC, tBTC or tUSDT per request. Use tUSDC to pay premium or fund a put and tBTC to fund a call. tUSDT is for faucet testing only.
 
 ## Where demand comes from
 

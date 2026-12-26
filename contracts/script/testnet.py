@@ -29,8 +29,8 @@ def require(condition, reason):
 def rpc(method, *params):
     payload = json.dumps(dict(jsonrpc="2.0", id=1, method=method, params=params))
     # Read calls may retry. Broadcast is always reconciled using the saved hash.
-    result = json.loads(run("curl", "-fsS", "--max-time", "25", "--retry",
-                            "0" if method == "eth_sendRawTransaction" else "2",
+    retry = ["--retry", "0"] if method == "eth_sendRawTransaction" else ["--retry", "2", "--retry-all-errors"]
+    result = json.loads(run("curl", "--http1.1", "-fsS", "--max-time", "25", *retry,
                             "-H", "Content-Type: application/json", "--data", payload, url))
     require("result" in result, method + ": " + str(result.get("error"))[:250])
     return result["result"]

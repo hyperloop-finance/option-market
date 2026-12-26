@@ -1,0 +1,82 @@
+{
+  "version": 2,
+  "chainId": 421614,
+  "sandbox": false,
+  "book": "0x1429f9d8e7bd4bc6e57e41e58aac380f1c188e88",
+  "lens": "0xeffd003f3780561e6bb861b21d20d91c43dcece3",
+  "clearing": "0x07c1afba0144bc39466b5687547cc33d3b0335f2",
+  "settlement": "0x92477fbd5466b6f3c9b6e917959d044c175e3078",
+  "maker": "0x547189dbb201dd4639bd4928b4e771f909240672",
+  "oracle": "0xb99732fa58b08a1f5a5e7fb6aa23771ee1209056",
+  "underlying": "0xc1790b5495549bff3e4cce51970668ba6061666a",
+  "quote": "0xa3d01377cd4f3de0ae5fa51b06aba09bfd2c463c",
+  "manager": "0xff5344758fdd0da106564647027c65c7e3f1cbef",
+  "runtime": {
+    "book": "45424c6f04740e32dd770e464ce534eb3ed16892d9c59e3c7ef16c3d9be373d3",
+    "lens": "7c3cc1e3fc170276d9db2ffad76ffdc4eeb69da2c1c51d31516d1c2401654c50",
+    "clearing": "4212e2eefdec54ebf6c01570f59ac1982e1ef46f79e0b07d552e3122f933a5d1",
+    "settlement": "1e87495caeb6558babaf25f619117bc836a0cb98e8f332a29b7b169816da8450",
+    "maker": "2887ccd52b739aa4577e95d900507b19fc367062bf03830d26230896d2aa4e41",
+    "oracle": "d3eb4d88e0c1c99e2b63cc9a9e68f21a919bfc4e4270a200d632b92aa34d37f5",
+    "underlying": "edf1d4b6e4153814d59395af45f4be27bb16c77f1f7bb030598813c1b76c2d74",
+    "quote": "d0311a31f6926ec26c920648cd592e059e4b2fcd199ce4e95805bd16fe32c3e5",
+    "manager": "1cd378cffe659519f81c8bc75724d9cd239d9bc7a6df1ff7e0f75fee2b18eee1"
+  },
+  "faucet": [
+    {
+      "address": "0xa3d01377cd4f3de0ae5fa51b06aba09bfd2c463c",
+      "symbol": "tUSDC",
+      "decimals": 6,
+      "runtimeSha256": "d0311a31f6926ec26c920648cd592e059e4b2fcd199ce4e95805bd16fe32c3e5"
+    },
+    {
+      "address": "0xc1790b5495549bff3e4cce51970668ba6061666a",
+      "symbol": "tBTC",
+      "decimals": 8,
+      "runtimeSha256": "edf1d4b6e4153814d59395af45f4be27bb16c77f1f7bb030598813c1b76c2d74"
+    },
+    {
+      "address": "0x16efe1e261576fa05268c8fff74985df50d8f868",
+      "symbol": "tUSDT",
+      "decimals": 6,
+      "runtimeSha256": "d0311a31f6926ec26c920648cd592e059e4b2fcd199ce4e95805bd16fe32c3e5"
+    }
+  ],
+  "sourceCommit": "b17b32be7b41f8aa2cf2f9ad151071029d942efe",
+  "block": 341213448,
+  "transactions": {
+    "ChainlinkFixing": "0x97e5d92cbef1480f8774142f1ce22b7d186405784da89259e68396348c716cd8",
+    "OptionBook": "0x0193373378e0d18ca9c5887f58902149de63212a3fd44e9a715a25ce9a3ce7f1",
+    "OptionLens": "0xb5383d1c2da7cb769c786565007394aeb198c5043ad2bb434794ec962f1f37d3",
+    "ScenarioMaker": "0x106f3b4c20047e498a1bd4b35e44e11bec8c02e6bd60422411ad14147f30e709",
+    "quotes-1798444800-0": "0xbd593faccb969d933a177e02450c119d4fd98aa1cbaf3d4c681fcc008726fca2",
+    "quotes-1798444800-8": "0x99b0f8c91b4ce9c13fa219836a5fad9fca151cfed1f5f799e52c8727caa15989",
+    "quotes-1798444800-16": "0x0ce5ff1a72494a8e1ce7812c8aae12b0222fc77601b9f61b071521200213971f",
+    "quotes-1798963200-0": "0xe131838ba33e57bc3d8e9aa7b3404faf2142847bb84b93e9760837988f2d5a7b",
+    "quotes-1798963200-8": "0x0ffeae6d96a47fe2afcdee0d2e0e52ad7ad191267c390069ca0d819f9b238b4d",
+    "quotes-1798963200-16": "0x837e3197286f2564ff0c5550c183d108d083625e72cef75a90eaa6de311dd720",
+    "quotes-1800777600-0": "0xe4b1809e0ae0aaa875e9e6521a24049ff74431b6be796d2279825dfbece6c11d",
+    "quotes-1800777600-8": "0x71239f6f5c64fdffaac165efe994687d5999693a1d49dbb9449a35fac628e2d8",
+    "quotes-1800777600-16": "0x301efdaa539cb298bd8b1db063a13b71c384ad3c118e21fda3d7ae71550e71c0"
+  },
+  "seedExpiries": [
+    1798444800,
+    1798963200,
+    1800777600
+  ],
+  "pricing": {
+    "kind": "chainlink",
+    "sourceChainId": 421614,
+    "feed": "0x56a43eb56da12c0dc1d972acb089c06a5def8e69",
+    "source": "0xb99732fa58b08a1f5a5e7fb6aa23771ee1209056",
+    "sourceSha256": "d3eb4d88e0c1c99e2b63cc9a9e68f21a919bfc4e4270a200d632b92aa34d37f5",
+    "sourceRouter": "0x2a9c5afb0d0e4bab2bcdae109ec4b0c4be15a165",
+    "destinationRouter": "0x30d197c6f5be050d5525dd94d01760facdb67e7c",
+    "windowSeconds": 3600
+  },
+  "seedReference": {
+    "spot": 49190.08,
+    "round": "18446744073710299554",
+    "updatedAt": 1798288313
+  }
+}

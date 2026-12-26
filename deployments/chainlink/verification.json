@@ -1,0 +1,82 @@
+{
+  "sourceCommit": "b17b32be7b41f8aa2cf2f9ad151071029d942efe",
+  "expiry": 1798291560,
+  "strike6": "49000000000",
+  "lotsPerWing": 1,
+  "premiumPerWing6": "20000",
+  "fixing6": "49325680000",
+  "feed": "0x56a43eb56da12c0dc1d972acb089c06a5def8e69",
+  "previous": {
+    "round": "18446744073710299576",
+    "updatedAt": 1798291434,
+    "btcUsd8": "4936234000000"
+  },
+  "fixingRound": {
+    "round": "18446744073710299577",
+    "updatedAt": 1798291583,
+    "btcUsd8": "4932568000000"
+  },
+  "ccip": {
+    "messageId": "0xd33743da0b08ef138869b12081911c846a05c642ea6f3c3ddd0b6cc2546ae3a1",
+    "feeWei": "69679296243898",
+    "dispatchTx": "0x823e165753d197be4c83e3f4a863be5bb9b06ade6c1b2b215aa9070ddda74c8f",
+    "deliveryTx": "0x6d29db78fc1aa8d55cded3d47d5fab631097239aa1e878c1f510a63f95a263fc",
+    "deliveryBlock": 169305888
+  },
+  "markets": {
+    "421614": {
+      "book": "0x1429f9d8e7bd4bc6e57e41e58aac380f1c188e88",
+      "series": [
+        {
+          "wing": "call",
+          "series": "0xf1f662f5726c02f362caa9f66fff3edc1b22f16d39687414cede6e5ba1b512f1",
+          "fill": "0x6a831c29e5bbf26493cf537ad89772134991abe03e62ff220284a6af1fa0b548",
+          "asset": "tBTC",
+          "collateralAtoms": "100000",
+          "longAtoms": "661",
+          "writerAtoms": "99339",
+          "writerClaim": "0x03b832f9944bf1739754d586d7aca4e29e1c1f39c7543b30ac30e138c778e826"
+        },
+        {
+          "wing": "put",
+          "series": "0xbaa9b2cba7bd56934f5513327929bf57baa6187352af417e3a27db5aedcbb455",
+          "fill": "0x8aaeacdbc11d68a068a546d374ef2f77691db032cafcfe9f6ce241b79a9febb4",
+          "asset": "tUSDC",
+          "collateralAtoms": "49000000",
+          "longAtoms": "0",
+          "writerAtoms": "49000000",
+          "writerClaim": "0x3c56bd28bc7aa9bb67bab474922ab50ea5c66fe5dfa597593ef72548f7de2cd5"
+        }
+      ],
+      "longClaim": "0x37ef6241d6a7a586b738344830c9b1c5ecbd25592ab29925131a5559f6a594bd",
+      "settlementBlock": 341226301
+    },
+    "46630": {
+      "book": "0x5b6d0d981b32e13efeb2d6e4b6aa67eb96b2c0a1",
+      "series": [
+        {
+          "wing": "call",
+          "series": "0xf1f662f5726c02f362caa9f66fff3edc1b22f16d39687414cede6e5ba1b512f1",
+          "fill": "0xadc5a8d6d1f897af3d6090187e769cccd427c318e72eebb1f50d391f5c018db4",
+          "asset": "tBTC",
+          "collateralAtoms": "100000",
+          "longAtoms": "661",
+          "writerAtoms": "99339",
+          "writerClaim": "0x8dd2ca4edd78172a117c2457ec33c8c7e904d5c19390b4a9bf6e64cae9316d26"
+        },
+        {
+          "wing": "put",
+          "series": "0xbaa9b2cba7bd56934f5513327929bf57baa6187352af417e3a27db5aedcbb455",
+          "fill": "0x36a922c4c1b4b8bd4fed2b4a80299c03b1404427c12f74eb92158ff6faac6b68",
+          "asset": "tUSDC",
+          "collateralAtoms": "49000000",
+          "longAtoms": "0",
+          "writerAtoms": "49000000",
+          "writerClaim": "0x37026b0fd0b3865cba8ed752266febeb849af409b97c093d10fd02af9852c805"
+        }
+      ],
+      "longClaim": "0xcbc088cbd0414523db4d52d2483ce5a9fdb1f8e89a6754ed733dad932abcfec1",
+      "settlementBlock": 169307098
+    }
+  }
+}

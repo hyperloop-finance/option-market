@@ -117,7 +117,7 @@ def local_send(label, target, data):
 
 
 def create(name, *args):
-    location = "Fixtures" if name == "TestCoin" else name
+    location = {"TestCoin": "Fixtures", "CCIPFixing": "ChainlinkFixing"}.get(name, name)
     path = Path("out", location + ".sol", name + ".json")
     data = json.loads(path.read_text())["bytecode"]["object"]
     payload = data + "".join(arg[2:].zfill(64) for arg in args)
