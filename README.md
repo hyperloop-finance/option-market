@@ -79,16 +79,16 @@ The market deploys a shared settlement contract and creates an immutable vault f
 | Local directory | Repository | Verified revision |
 | --- | --- | --- |
 | [`contracts/`](contracts/) | Public · this repository | [Same revision as this checkout](contracts/README.md) |
-| `backend/` | Private | [`f5b7788ffea1b7888ca80ef52c74f88eee2e0e86`](https://github.com/hyperloop-finance/option-market-backend/commit/f5b7788ffea1b7888ca80ef52c74f88eee2e0e86) |
-| `frontend/` | Private | [`9d6238c139e417dfb8556383717603ea718bee08`](https://github.com/hyperloop-finance/option-market-frontend/commit/9d6238c139e417dfb8556383717603ea718bee08) |
+| `backend/` | Private | [`420e0074f4a347b666d011fcf509b8f69e190cbd`](https://github.com/hyperloop-finance/option-market-backend/commit/420e0074f4a347b666d011fcf509b8f69e190cbd) |
+| `frontend/` | Private | [`6c59e23fbba56cb34d5b2d48c1a03bc04abba277`](https://github.com/hyperloop-finance/option-market-frontend/commit/6c59e23fbba56cb34d5b2d48c1a03bc04abba277) |
 
 The frontend and backend are independent private checkouts. This repository includes the contracts and research. Access to both private repositories is required for the full app. From a fresh clone of this repository with Foundry 1.7.1, Java 21, Node 22+, pnpm 9.14.4, npm, curl and Python 3 installed, run the following commands.
 
 ```sh
 git clone https://github.com/hyperloop-finance/option-market-backend.git backend
-git -C backend checkout --detach f5b7788ffea1b7888ca80ef52c74f88eee2e0e86
+git -C backend checkout --detach 420e0074f4a347b666d011fcf509b8f69e190cbd
 git clone https://github.com/hyperloop-finance/option-market-frontend.git frontend
-git -C frontend checkout --detach 9d6238c139e417dfb8556383717603ea718bee08
+git -C frontend checkout --detach 6c59e23fbba56cb34d5b2d48c1a03bc04abba277
 ./backend/ops/local.sh
 ```
 
